@@ -85,10 +85,16 @@ img {
     display: none;
 }
 
-#menu-toggle:checked ~ .menu-content,
 #menu-toggle:checked ~ .top-bar .icon-close {
     display: block;
 }
+
+#menu-toggle:checked ~ .menu-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 
 .menu-btn {
     border: 1px solid hsl(36, 22%, 86%);
@@ -101,9 +107,6 @@ img {
     border-top: 1px solid hsl(36, 22%, 86%);
     margin-top: 10px;
     padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
 }
 
 li {
