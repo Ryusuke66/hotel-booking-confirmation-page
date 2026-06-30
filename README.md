@@ -19,8 +19,8 @@ Users should be able to:
 
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
-- Open and close the navigation menu on smaller screens (optional JavaScript)
-- Copy the Wi-Fi password to their clipboard using the copy button (optional JavaScript)
+- Open and close the navigation menu on smaller screens
+- Copy the Wi-Fi password to their clipboard using the copy button
 
 ### Links
 
