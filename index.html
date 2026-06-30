@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Hotel booking confirmation page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <!-- Header starts -->
+  <div class="container">
+    <header class="top-header">
+      <input type="checkbox" id="menu-toggle" hidden>
+      <div class="top-bar sb-flex">
+        <a href="/">
+          <img src="./assets/images/logo.svg" alt="Maison Soleil" id="full-logo">
+          <img src="./assets/images/illustration-sun.svg" alt="" id="logo" width="35">
+        </a>
+        <label for="menu-toggle" class="menu-btn c-flex">
+          <img src="./assets/images/icon-menu.svg" class="icon-menu" alt="">
+          <img src="./assets/images/icon-close.svg" class="icon-close" alt="">
+        </label>
+      </div>
+      <button class="sidebar-toggle">
+        <img src="./assets/images/icon-arrow.svg" alt="Compact sidebar">
+      </button>
+      <!-- Guest navigation -->
+      <div class="menu-content">
+        <nav aria-label="Primary">
+          <ul>
+            <li class="notification sb-flex">
+              <a href="#">
+                <img src="./assets/images/icon-bed.svg" alt="">
+                <span>Your stay</span>
+              </a>
+              <span class="num c-flex">1</span>
+            </li>
+            <li>
+              <a href="#">
+                <img src="./assets/images/icon-house.svg" alt="">
+                <span>The house</span>
+                </a>
+            </li>
+            <li>
+              <a href="#">
+                <img src="./assets/images/icon-pin.svg" alt="">
+                <span>Around town</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <img src="./assets/images/icon-breakfast-outline.svg" alt="">
+                <span>Breakfast</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <img src="./assets/images/icon-mail.svg" alt="">
+                <span>Messages</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <!-- Local weather -->
+        <section class="local-weather">
+          <span class="today">TODAY IN CASSIS</span>
+          <div class="degree">27°</div>
+          <span class="weather">Sunny · light breeze</span>
+        </section>
+        <footer class="copyright monospace">
+          <div>Est. 1987</div>
+          <div>Maison Soleil · 12 Rue des Oliviers · Cassis</div>
+          <div>© 2026 Maison Soleil</div>
+        </footer>
+      </div>
+    </header>
+    <!-- Sidebar ends -->
+
+    <!-- Main content starts -->
+    <main>
+      <section class="first-section">
+        <div class="bienvenue">
+          <div class="booking monospace">Booking · Confirmed</div>
+          <h1>Bienvenue, <span class="guest-name">Lucia.</span></h1>
+        </div>
+        <div class="actions sb-flex">
+          <button class="print">Print receipt</button>
+          <button class="add">Add to calendar</button>
+        </div>
+      </section>
+
+      <!-- Booking cards start -->
+      <section class="booking-cards">
+        <!-- Note from host card -->
+        <article class="note-card card">
+            <div class="welcome">
+              <h2 class="monospace">Welcome card</h2>
+              <img src="./assets/images/icon-sun.svg" alt="">
+            </div>
+            <i class="host-note">A note from your host,</i>
+            <div class="host-name">Margaux.</div>
+            <p>We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat - Poivre - pretending not to notice you.</p>
+            <dl>
+              <dt class="monospace">Room</dt>
+              <dd>La Garrigue</dd>
+            </dl>
+          </article>
+          <div class="sun c-flex"><img src="./assets/images/illustration-sun.svg" alt=""></div>
+        <!-- Receipt card -->
+        <article class="receipt-card card">
+          <header class="receipt-header">
+            <div class="receipt-info monospace">
+              <h2>Receipt</h2>
+              <div>
+                <div>№ MS-2026</div>
+                <div>0421-AH</div>
+              </div>
+            </div>
+            <h3 class="stay">Your stay</h3>
+          </header>
+          <section>
+            <div class="dates sb-flex">
+              <dl class="check">
+                <dt class="monospace">Check in</dt>
+                <dd class="date">
+                  <time datetime="2026-04-25T15:00">25 Apr</time>
+                </dd>
+                <dd class="time">Saturday · 15:00</dd>
+              </dl>
+              <dl class="check">
+                <dt class="monospace">Check out</dt>
+                <dd class="date">
+                  <time datetime="2026-04-29T11:00">29 Apr</time>
+                </dd>
+                <dd class="time">Wednesday · 11:00</dd>
+              </dl>
+            </div>
+          </section>
+          <section class="price-breakdown">
+            <dl>
+              <div class="sb-flex">
+                <dt>Room · La Garrigue · 4 nights</dt>
+                <dd class="monospace">€ 620.00</dd>
+              </div>
+
+              <div class="sb-flex">
+                <dt>Breakfast · 2 guests</dt>
+                <dd class="monospace">€ 96.00</dd>
+              </div>
+
+              <div class="sb-flex">
+                <dt>Tourist tax</dt>
+                <dd class="monospace">€ 14.40</dd>
+              </div>
+            </dl>
+          </section>
+          <hr>
+          <section class="total">
+            <dl class="sb-flex">
+              <dt class="monospace">Total paid</dt>
+              <dd>€ 730.40</dd>
+            </dl>
+          </section>
+          <footer class="payment-info sb-flex">
+            <div class="monospace">Paid · Wise · GBP</div>
+            <!-- Barcode image -->
+            <img src="./assets/images/icon-barcode.svg" alt="Receipt barcode">
+          </footer>  
+          </article>
+      </section>
+      <div class="monospace hover c-flex">
+        <img src="./assets/images/icon-sparkle.svg" alt="">
+        Hover to fan
+        <img src="./assets/images/icon-sparkle.svg" alt="">
+      </div>
+      <!-- Booking cards end -->
+
+      <!-- Guest info row starts -->
+      <section class="guest-info">
+        <!-- Arrival -->
+        <article class="arrival-card card">
+          <header class="sb-flex">
+            <div class="c-flex">
+              <div class="key icon c-flex">
+                <img src="./assets/images/icon-key.svg" alt="">
+              </div>
+              <h2 class="monospace">Arrival</h2>
+            </div>
+            <div class="num">01</div>
+          </header>
+          <h3>Check-in from 15:00</h3>
+          <time datetime="2026-04-25" class="sub">Sat, 25 April</time>
+          <p>Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.</p>
+        </article>
+
+        <!-- Wifi -->
+        <article class="wifi-card card">
+          <header class="sb-flex">
+            <div class="c-flex">
+              <div class="wifi icon c-flex">
+                <img src="./assets/images/icon-wifi.svg" alt="">
+              </div>
+              <h2 class="monospace">Wifi</h2>
+            </div>
+            <div class="num">02</div>
+          </header>
+          <h3>Le Soleil · Guest</h3>
+          <p class="sub">Password below</p>
+          <dl class="wifi-details">
+            <div class="sb-flex network">
+              <dt class="monospace">Network</dt>
+              <dd>Le Soleil · Guest</dd>
+            </div>
+            <div class="sb-flex network">
+              <dt class="monospace">Password</dt>
+              <dd>
+                <span id="wifi-pw">soleil-2026</span>
+                <button type="button" class="copy monospace">Copy</button>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        
+        <!-- Breakfast -->
+        <article class="breakfast-card card">
+          <header class="sb-flex">
+            <div class="c-flex">
+              <div class="breakfast icon c-flex">
+                <img src="./assets/images/icon-breakfast.svg" alt="">
+              </div>
+              <h2 class="monospace">Breakfast</h2>
+            </div>
+            <div class="num">03</div>
+          </header>
+          <h3>Served 8 - 10:30</h3>
+          <p class="sub">On the terrace</p>
+          <p>Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.</p>
+        </article>
+      </section>
+      <!-- Guest info row ends -->
+    </main>
+    <!-- Main content ends -->
+  </div>
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="https://www.frontendmentor.io/profile/Ryusuke66">Yassine Ghezal</a>.
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

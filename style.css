@@ -1,0 +1,792 @@
+:root {
+    --first-font: "Fraunces", serif;
+    --second-font: "DM Sans", sans-serif;
+    --third-font: "DM Mono", monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: hsl(35, 60%, 96%);
+    font-size: 14px;
+    font-family: var(--first-font);
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+.c-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sb-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.monospace {
+    font-size: .8em;
+    font-family: var(--third-font);
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* Header Start */
+
+#logo {
+    display: none;
+}
+
+.top-header {
+    border-bottom: 1px solid hsl(36, 22%, 86%);
+    padding: 15px;
+    background-color: hsl(35, 60%, 96%);
+}
+
+.top-header:has(#menu-toggle:checked) {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-toggle {
+    display: none;
+}
+
+a {
+    text-decoration: none;
+    color: hsl(32, 20%, 29%);
+}
+
+img {
+    max-width: 100%;
+}
+
+.menu-content,
+.icon-close,
+#menu-toggle:checked ~ .top-bar .icon-menu {
+    display: none;
+}
+
+#menu-toggle:checked ~ .menu-content,
+#menu-toggle:checked ~ .top-bar .icon-close {
+    display: block;
+}
+
+.menu-btn {
+    border: 1px solid hsl(36, 22%, 86%);
+    padding: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-content {
+    border-top: 1px solid hsl(36, 22%, 86%);
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+li {
+    list-style-type: none;
+    margin: 3px 0;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: var(--second-font);
+}
+
+li:hover {
+    background-color: hsl(40, 60%, 98%);
+}
+
+li:has(a:focus-visible),
+button:focus-visible {
+    outline: 2px solid hsl(15, 74%, 41%);
+}
+
+a:focus {
+    outline: none;
+}
+
+.notification {
+    background-color: hsl(0, 0%, 100%) !important;
+}
+
+.notification a {
+    color: hsl(33, 15%, 15%);
+}
+
+.notification .num {
+    border-radius: 50%;
+    background-color: hsl(15, 74%, 41%);
+    color: hsl(0, 0%, 100%);
+    width: 15px;
+    height: 15px;
+    font-family: var(--first-font);
+    font-size: 0.7em;
+}
+
+li a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.local-weather {
+    background-color:hsl(44, 84%, 75%);
+    background-image: url('./assets/images/icon-weather.svg');
+    background-repeat: no-repeat;
+    background-position: 105% -25px;
+    border-radius: 15px;
+    margin-top: 350px;
+    padding: 10px 15px 15px;
+    box-shadow: 0px 10px 15px -8px hsl(42, 57%, 45%);
+}
+
+.local-weather span {
+    font-family: var(--second-font);
+    font-size: .7em;
+    color: hsl(32, 20%, 29%);
+}
+
+.local-weather .today {
+    letter-spacing: 1px;
+}
+
+.local-weather .degree {
+    color: hsl(33, 15%, 15%);
+    font-size: 2.25em;
+}
+
+.local-weather .weather {
+    font-size: .8em;
+}
+
+.copyright {
+    border-top: 1px dashed hsl(36, 22%, 86%);
+    margin-top: 20px;
+    padding-top: 10px;
+    color: hsl(33, 17%, 41%);
+}
+
+.copyright div {
+    margin-bottom: 10px;
+}
+
+/* Header End */
+
+/* Main Start */
+
+main {
+    padding: 15px;
+}
+
+.booking {
+    color: hsl(33, 17%, 41%);
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 2.75em;
+    font-weight: 400;
+}
+
+h1 .guest-name {
+    color: hsl(15, 74%, 41%);
+    font-style: italic;
+}
+
+.actions {
+    gap: 20px;
+    margin: 15px 0 40px;
+}
+
+.actions button {
+    flex: 1;
+    border-radius: 20px;
+    height: 37px;
+    font-family: var(--second-font);
+    font-weight: 600;
+    transition: background-color .1s ease-in-out;
+}
+
+.print {
+    background-color: transparent;
+    color: hsl(33, 22%, 20%);
+    border: 1px solid hsl(36, 22%, 86%);
+}
+
+.print:hover {
+    background-color: hsl(36, 22%, 86%);
+}
+
+.add {
+    border: 1px solid hsl(33, 22%, 20%);
+    background-color: hsl(33, 22%, 20%);
+    color: white;
+
+}
+
+.add:hover {
+    background-color: hsl(32, 20%, 29%);
+}
+
+/* Booking Cards */
+
+.booking-cards {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.card {
+    padding: 23px;
+    border-radius: 20px;
+    width: 290px;
+}
+
+.note-card {
+    color: hsl(36, 22%, 86%);
+    background: hsl(18, 62%, 47%);
+    background: linear-gradient(30deg,hsl(15, 69%, 37%) 35%, hsl(22, 72%, 56%) 100%);
+    transform: rotate(2.5deg);
+    box-shadow: 0px 15px 20px 0px hsla(15, 69%, 37%, 0.7);
+    z-index: 1;
+    position: relative;
+}
+
+.welcome {
+    border-top: 1px dashed hsl(22, 72%, 56%);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.host-note {
+    font-size: 1.4em;
+    color: hsl(45, 100%, 74%);
+}
+
+.note-card .host-name {
+    font-size: 2.8em;
+    font-style: italic;
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.note-card p {
+    font-weight: 400;
+    font-family: var(--second-font);
+    margin-bottom: 70px;
+}
+
+.note-card dd {
+    font-size: 1.5em;
+    margin-top: 5px;
+}
+
+.sun {
+    display: none;
+}
+
+.receipt-card {
+    background: hsl(0, 0%, 100%);
+    color: hsl(33, 15%, 15%);
+    transform: rotate(-2.5deg);
+    box-shadow: 0px 15px 20px 0px hsla(32, 20%, 29%, 0.3);
+    z-index: 0;
+    position: relative;
+}
+
+.receipt-header {
+    margin-bottom: 10px;
+}
+
+.receipt-info {
+    display: flex;
+    justify-content: space-between;
+    color: hsl(33, 17%, 41%);
+}
+
+.receipt-info h2 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.receipt-info div {
+    text-align: right;
+}
+
+.receipt-header h3 {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.receipt-card .dates {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed hsl(36, 22%, 86%);
+    border-top: 1px dashed hsl(36, 22%, 86%);
+}
+
+.receipt-card .check {
+    text-align: center;
+}
+
+.receipt-card .monospace {
+    color: hsl(33, 17%, 41%);
+}
+
+.receipt-card .dates .date {
+    font-size: 2em;
+    margin: 5px 0;
+}
+
+.receipt-card .dates .time {
+    font-size: .8em;
+    color: hsl(32, 20%, 29%);
+    font-family: var(--second-font);
+}
+
+.receipt-card .price-breakdown {
+    font-family: var(--second-font);
+    padding-top: 15px;
+}
+
+.receipt-card .price-breakdown dl div {
+    margin-bottom: 10px;
+}
+
+.price-breakdown .monospace {
+    color: inherit;
+}
+
+.receipt-card hr {
+    margin: 20px 0 10px;
+}
+
+.total .monospace {
+    letter-spacing: 2px;
+}
+
+.total dd {
+    font-size: 1.7em;
+}
+
+.payment-info {
+    margin-top: 20px;
+}
+
+.hover {
+    display: none;
+    margin-top: 15px;
+    color: hsl(33, 17%, 41%);
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Guest Info cards */
+
+.guest-info {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.guest-info article {
+    border: 1px solid hsl(30, 24%, 93%);
+    background-color: hsl(0, 0%, 100%);
+    border-radius: 15px;
+    padding: 20px;
+    color: hsl(32, 20%, 29%);
+    margin-bottom: 20px;
+    box-shadow: 0px 10px 10px -10px hsla(32, 20%, 29%, 0.3);
+    height: 230px;
+}
+
+.guest-info .icon {
+    padding: 7px;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.guest-info article h2.monospace {
+    letter-spacing: 2px;
+    font-size: .9em;
+}
+
+.guest-info article header .num {
+    font-size: 1.7em;
+}
+
+.guest-info article h3 {
+    margin: 20px 0 5px;
+    font-size: 1.6em;
+    font-weight: 500;
+    color: hsl(33, 15%, 15%);
+}
+
+.guest-info .sub {
+    color: hsl(33, 17%, 41%);
+    font-size: .8em;
+}
+
+
+/* Arrival */
+
+.arrival-card .key {
+    background-color: hsl(15, 74%, 41%);
+}
+
+.arrival-card header {
+    color: hsl(15, 74%, 41%);
+}
+
+.arrival-card p,
+.breakfast-card p {
+    margin-top: 10px;
+    font-family: var(--second-font);
+}
+
+/* Wifi */
+
+.wifi-card .wifi {
+    background-color: hsl(230, 49%, 56%);
+}
+
+.wifi-card header {
+    color: hsl(230, 49%, 56%);
+}
+
+.wifi-details {
+    margin-top: 15px;
+}
+
+.wifi-details .network {
+    background-color: hsl(30, 24%, 93%);
+    margin-bottom: 5px;
+    padding: 10px;
+    border-radius: 10px;
+    height: 30px;
+}
+
+.wifi-details dt {
+    letter-spacing: 2px;
+}
+
+.wifi-details dd {
+    font-family: var(--second-font);
+    font-size: .85em;
+    color: hsl(33, 15%, 15%);
+}
+
+.wifi-card .copy {
+    border: 1px solid hsl(36, 22%, 86%);
+    background-color: transparent;
+    color: hsl(33, 17%, 41%);
+    letter-spacing: 1px;
+    padding: 3px 5px;
+    border-radius: 10px;
+    margin-left: 4px;
+}
+
+.copy:hover {
+    background-color: hsl(36, 22%, 86%);
+}
+
+/* Breakfast */
+
+.breakfast-card .breakfast {
+    background-color: hsl(340, 48%, 52%);
+}
+
+.breakfast-card header {
+    color: hsl(340, 48%, 52%);
+} 
+
+/* Main End */
+
+@media (min-width: 375px) {
+    .card {
+        width: 325px;
+    }
+}
+
+@media (min-width: 768px) {
+    .booking-cards {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+    }
+
+    .note-card {
+        order: 2;
+        transform: rotate(5deg) translateX(-5px) scale(1);
+        transition: transform .5s cubic-bezier(.05,.86,.33,.98);
+    }
+
+    .receipt-card {
+        order: 0;
+        transform: rotate(-5deg) translateX(5px) scale(1);
+        transition: transform .5s cubic-bezier(.05,.86,.33,.98);
+    }
+
+    .sun {
+        display: block;
+        order: 1;
+        position: absolute;
+        transform: scale(.5);
+    }
+
+    .hover {
+        display: flex;
+    }
+
+    .guest-info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .guest-info article {
+        margin-bottom: 0px;
+    }
+
+    .booking-cards:hover .note-card {
+        transform: rotate(-5deg) translateX(30px);
+    }
+
+    .booking-cards:hover .receipt-card {
+        transform: rotate(5deg) translateX(-30px);
+    }
+
+    .booking-cards .note-card:hover {
+        transform: scale(1.1) rotate(-2deg);
+    }
+
+    .booking-cards .receipt-card:hover { 
+        transform: scale(1.1) rotate(2deg);
+    }
+
+}
+
+@media (min-width: 1024px) {
+
+    .container {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+    }
+
+    .container.compact {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .top-header {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid hsl(36, 22%, 86%);
+        position: relative;
+    }
+
+    .menu-content nav span,
+    .local-weather,
+    .copyright,
+    #full-logo {
+        opacity: 1;
+        transition: opacity .2s;
+    }
+
+    .container.compact .menu-content nav span,
+    .container.compact .local-weather,
+    .container.compact .copyright,
+    .container.compact #full-logo {
+        opacity: 0;
+        pointer-events: none;
+        display: none;
+    }
+    .compact #logo {
+        display: block;
+    }
+
+    .sidebar-toggle {
+        font-size: 1.5em;
+        position: absolute;
+        right: -25px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 1px solid hsl(36, 22%, 86%);
+        border-radius: 20px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-left: none;
+        height: 100px;
+        width: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: hsl(33, 15%, 15%);
+        cursor: pointer;
+    }
+
+    .sidebar-toggle img {
+        transition: transform .3s ease-in-out;
+    }
+
+    .compact .sidebar-toggle img {
+        transform: rotate(180deg);
+    }
+
+    .menu-btn {
+        display: none;
+    }
+
+    .menu-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .local-weather {
+        margin-top: auto;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    .first-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .actions button {
+        flex: auto;
+    }
+
+    .print {
+        width: 120px;
+    }
+
+    .add {
+        width: 150px;
+    }
+
+    .booking-cards {
+        margin-top: 50px;
+    }
+
+    .booking-cards .card {
+        width: 350px;
+    }
+
+    .sun {
+        transform: scale(1);
+    }
+
+    .booking-cards:hover .note-card {
+        transform: rotate(-5deg) translateX(20px);
+    }
+
+    .booking-cards:hover .receipt-card {
+        transform: rotate(5deg) translateX(-20px);
+    }
+
+    .booking-cards .note-card:hover {
+        transform: scale(1.1) rotate(-2deg);
+    }
+
+    .booking-cards .receipt-card:hover { 
+        transform: scale(1.1) rotate(2deg);
+    }
+}
+
+@media (min-width: 1280px) {
+
+    #logo {
+        display: none;
+    }
+
+    #full-logo {
+        display: block;
+    }
+
+    .sidebar-toggle {
+        display: none;
+    }
+
+    main {
+        padding: 25px 40px;
+    }
+
+    .booking-cards .card {
+        width: 400px;
+    }
+
+    .booking-cards:hover .note-card {
+        transform: rotate(-5deg) translateX(90px);
+    }
+
+    .booking-cards:hover .receipt-card {
+        transform: rotate(5deg) translateX(-90px);
+    }
+
+    .booking-cards .note-card:hover {
+        transform: scale(1.1) rotate(-2deg);
+    }
+
+    .booking-cards .receipt-card:hover { 
+        transform: scale(1.1) rotate(2deg);
+    }
+}
+
+@media print {
+    header,
+    .note-card,
+    .guest-info,
+    .actions,
+    .booking,
+    h1,
+    .attribution {
+        display: none;
+    }
+
+    .receipt-card,
+    .receipt-card header {
+        display: block;
+    }
+
+    .receipt-card {
+        font-size: 24px;
+        width: 100%;
+        padding: 0;
+        box-shadow: none;
+        transform: rotate(0deg);
+        border: none;
+    }
+}
